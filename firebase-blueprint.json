@@ -1,0 +1,472 @@
+{
+  "entities": {
+    "UserAccount": {
+      "title": "UserAccount",
+      "description": "Campus user account and RBAC role assignment.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Firebase Auth UID."
+        },
+        "displayName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100,
+          "description": "User full name."
+        },
+        "role": {
+          "type": "string",
+          "enum": ["student", "staff", "admin"],
+          "description": "RBAC user tier."
+        },
+        "department": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100,
+          "description": "Academic department or administrative office."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["uid", "displayName", "role", "department", "createdAt", "updatedAt"]
+    },
+    "UserPrivateProfile": {
+      "title": "UserPrivateProfile",
+      "description": "Isolated PII and AES-256-GCM encrypted personal details for a user.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "email": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 160
+        },
+        "studentOrStaffId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64
+        },
+        "encryptedPayload": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 8192,
+          "description": "AES-256-GCM encrypted JSON payload for phone, emergency contact, and scholarship notes."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["uid", "email", "studentOrStaffId", "encryptedPayload", "updatedAt"]
+    },
+    "RoleGrant": {
+      "title": "RoleGrant",
+      "description": "Trusted server/admin role marker document in admins or staff collection.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "email": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 160
+        },
+        "office": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "grantedBy": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["uid", "email", "grantedBy", "createdAt"]
+    },
+    "InstitutionalDocument": {
+      "title": "InstitutionalDocument",
+      "description": "Authoritative college administration policy document used for grounded retrieval.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "docCode": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 40
+        },
+        "title": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 200
+        },
+        "category": {
+          "type": "string",
+          "enum": ["Examinations", "Certificates", "Scholarships", "Attendance", "Grievances", "Campus"]
+        },
+        "office": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 120
+        },
+        "version": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 32
+        },
+        "effectiveDate": {
+          "type": "string",
+          "minLength": 4,
+          "maxLength": 32
+        },
+        "summary": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 1000
+        },
+        "content": {
+          "type": "string",
+          "minLength": 20,
+          "maxLength": 24000
+        },
+        "visibility": {
+          "type": "string",
+          "enum": ["campus"]
+        },
+        "updatedByUid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["id", "docCode", "title", "category", "office", "version", "effectiveDate", "summary", "content", "visibility", "updatedByUid", "createdAt", "updatedAt"]
+    },
+    "StudentEnquiry": {
+      "title": "StudentEnquiry",
+      "description": "Natural language enquiry, grounded answer, source references, checklist, and unanswered flag.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "ownerName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "question": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 2000
+        },
+        "language": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 40
+        },
+        "answer": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 12000
+        },
+        "isUnanswered": {
+          "type": "boolean"
+        },
+        "missingInfoNote": {
+          "type": "string",
+          "maxLength": 2000
+        },
+        "citations": {
+          "type": "array",
+          "description": "Bounded list of source citations (max 10)."
+        },
+        "checklist": {
+          "type": "array",
+          "description": "Bounded list of procedural checklist items (max 20)."
+        },
+        "status": {
+          "type": "string",
+          "enum": ["Answered", "Flagged", "Resolved"]
+        },
+        "reviewedByUid": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "resolutionNote": {
+          "type": "string",
+          "maxLength": 3000
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["id", "ownerId", "ownerName", "question", "language", "answer", "isUnanswered", "missingInfoNote", "citations", "checklist", "status", "createdAt", "updatedAt"]
+    },
+    "ServiceRequest": {
+      "title": "ServiceRequest",
+      "description": "Tracked administrative service request with encrypted details and status workflow.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "ticketNumber": {
+          "type": "string",
+          "minLength": 4,
+          "maxLength": 32
+        },
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "ownerName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "category": {
+          "type": "string",
+          "enum": ["Examinations", "Certificates", "Scholarships", "Attendance", "Grievances", "Campus"]
+        },
+        "office": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 120
+        },
+        "title": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 200
+        },
+        "encryptedDetails": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 12000
+        },
+        "status": {
+          "type": "string",
+          "enum": ["Submitted", "Under Review", "Action Required", "Approved", "Closed"]
+        },
+        "priority": {
+          "type": "string",
+          "enum": ["Standard", "Urgent"]
+        },
+        "assignedStaffUid": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "officialRemarks": {
+          "type": "string",
+          "maxLength": 3000
+        },
+        "checklistProgress": {
+          "type": "array"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["id", "ticketNumber", "ownerId", "ownerName", "category", "office", "title", "encryptedDetails", "status", "priority", "checklistProgress", "createdAt", "updatedAt"]
+    },
+    "AuditLog": {
+      "title": "AuditLog",
+      "description": "Immutable compliance and security audit log entry.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "actorUid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "actorEmail": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 160
+        },
+        "actorRole": {
+          "type": "string",
+          "enum": ["student", "staff", "admin"]
+        },
+        "action": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 80
+        },
+        "targetPath": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "outcome": {
+          "type": "string",
+          "enum": ["Allowed", "Denied", "Encrypted", "Backup"]
+        },
+        "detail": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 500
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["id", "actorUid", "actorEmail", "actorRole", "action", "targetPath", "outcome", "detail", "createdAt"]
+    },
+    "BackupRecord": {
+      "title": "BackupRecord",
+      "description": "Verified encrypted backup snapshot manifest.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "createdByUid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "createdByEmail": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 160
+        },
+        "scope": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 120
+        },
+        "recordCount": {
+          "type": "integer"
+        },
+        "sha256Checksum": {
+          "type": "string",
+          "minLength": 64,
+          "maxLength": 64
+        },
+        "encryptionAlg": {
+          "type": "string",
+          "enum": ["AES-256-GCM"]
+        },
+        "status": {
+          "type": "string",
+          "enum": ["Verified"]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["id", "createdByUid", "createdByEmail", "scope", "recordCount", "sha256Checksum", "encryptionAlg", "status", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserAccount" },
+      "description": "User account and RBAC role metadata."
+    },
+    "/users/{userId}/private/{docId}": {
+      "schema": { "$ref": "#/entities/UserPrivateProfile" },
+      "description": "Isolated PII and encrypted personal data."
+    },
+    "/admins/{userId}": {
+      "schema": { "$ref": "#/entities/RoleGrant" },
+      "description": "Trusted admin role grants."
+    },
+    "/staff/{userId}": {
+      "schema": { "$ref": "#/entities/RoleGrant" },
+      "description": "Trusted administrative staff role grants."
+    },
+    "/institutional_docs/{docId}": {
+      "schema": { "$ref": "#/entities/InstitutionalDocument" },
+      "description": "Campus policy and procedure documents."
+    },
+    "/enquiries/{enquiryId}": {
+      "schema": { "$ref": "#/entities/StudentEnquiry" },
+      "description": "Student natural-language enquiries, citations, checklists, and unanswered flags."
+    },
+    "/service_requests/{requestId}": {
+      "schema": { "$ref": "#/entities/ServiceRequest" },
+      "description": "Tracked campus service requests."
+    },
+    "/audit_logs/{logId}": {
+      "schema": { "$ref": "#/entities/AuditLog" },
+      "description": "Immutable security and compliance audit trail."
+    },
+    "/backups/{backupId}": {
+      "schema": { "$ref": "#/entities/BackupRecord" },
+      "description": "Verified encrypted backup snapshots."
+    }
+  }
+}

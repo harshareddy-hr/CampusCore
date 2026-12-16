@@ -1,0 +1,6 @@
+{
+  "name": "CampusCore — College Administration & Student Service Agent",
+  "description": "Intelligent college administration and student service agent with grounded institutional document retrieval, procedural checklists, role-based access control, AES-256-GCM encryption, automated backups, and compliance monitoring.",
+  "requestFramePermissions": ["microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
